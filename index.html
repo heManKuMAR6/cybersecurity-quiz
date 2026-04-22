@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CyberShield — Cybersecurity Quiz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- LANDING PAGE -->
+<div id="page-landing" class="page active">
+  <div class="landing-bg">
+    <div class="grid-overlay"></div>
+    <div class="scan-line"></div>
+  </div>
+  <nav class="top-nav">
+    <div class="logo">⚔️ CyberShield</div>
+    <div class="progress-overview">
+      <span id="completed-count">0</span>/10 lessons &nbsp;
+      <div class="mini-progress"><div class="mini-progress-fill" id="mini-fill"></div></div>
+    </div>
+  </nav>
+  <div class="landing-content">
+    <div class="badge">10 LESSONS · INTERACTIVE QUIZZES</div>
+    <h1 class="landing-title">Master<br/><span class="accent">Cybersecurity</span><br/>Basics</h1>
+    <p class="landing-sub">Phishing. Passwords. Privacy. Ransomware.<br/>Learn it — one lesson at a time.</p>
+    <div class="name-entry">
+      <input type="text" id="name-input" placeholder="Enter your name to begin..." maxlength="30" />
+      <button class="btn-primary" onclick="beginJourney()">Start Learning →</button>
+    </div>
+  </div>
+  <div class="floating-icons">
+    <span class="fi fi-1">🔒</span>
+    <span class="fi fi-2">🛡️</span>
+    <span class="fi fi-3">🔑</span>
+    <span class="fi fi-4">⚠️</span>
+    <span class="fi fi-5">🌐</span>
+  </div>
+</div>
+
+<!-- LESSON MAP -->
+<div id="page-map" class="page">
+  <nav class="top-nav">
+    <button class="btn-back" onclick="showPage('page-landing')">← Home</button>
+    <div class="logo">⚔️ CyberShield</div>
+    <div class="score-display">Score: <span id="map-score-val">0</span>/50</div>
+  </nav>
+  <div class="map-header">
+    <h2 id="map-greeting">Choose Your Lesson</h2>
+    <p>Complete all 10 to become a Cyber Detective 🕵️</p>
+  </div>
+  <div class="lesson-grid" id="lesson-grid"></div>
+</div>
+
+<!-- LESSON PAGE -->
+<div id="page-lesson" class="page">
+  <nav class="top-nav">
+    <button class="btn-back" onclick="showPage('page-map')">← Lessons</button>
+    <div class="logo">⚔️ CyberShield</div>
+    <div class="lesson-indicator" id="lesson-indicator">Lesson 1/10</div>
+  </nav>
+  <div class="lesson-container">
+    <div class="lesson-header">
+      <div class="lesson-icon" id="lesson-icon">🔒</div>
+      <div>
+        <div class="lesson-num" id="lesson-num">Lesson 01</div>
+        <h2 class="lesson-title" id="lesson-title">Password Security</h2>
+      </div>
+    </div>
+    <div class="lesson-body" id="lesson-body"></div>
+    <button class="btn-primary" onclick="startQuiz()">Take the Quiz →</button>
+  </div>
+</div>
+
+<!-- QUIZ PAGE -->
+<div id="page-quiz" class="page">
+  <nav class="top-nav">
+    <button class="btn-back" onclick="showPage('page-lesson')">← Lesson</button>
+    <div class="logo">⚔️ CyberShield</div>
+    <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quiz-progress-fill"></div></div>
+  </nav>
+  <div class="quiz-container">
+    <div class="question-header">
+      <span class="q-counter" id="q-counter">Q 1 / 5</span>
+      <span class="q-points">+10 pts each</span>
+    </div>
+    <div class="question-text" id="question-text"></div>
+    <div class="phishing-preview" id="phishing-preview" style="display:none"></div>
+    <div class="options-grid" id="options-grid"></div>
+    <div class="feedback-box" id="feedback-box" style="display:none">
+      <span class="feedback-icon" id="feedback-icon">✅</span>
+      <div>
+        <strong id="feedback-title">Correct!</strong>
+        <p id="feedback-text"></p>
+      </div>
+    </div>
+    <button class="btn-primary" id="btn-next" onclick="nextQuestion()" style="display:none">Next →</button>
+  </div>
+</div>
+
+<!-- RESULT PAGE -->
+<div id="page-result" class="page">
+  <nav class="top-nav">
+    <button class="btn-back" onclick="showPage('page-map')">← All Lessons</button>
+    <div class="logo">⚔️ CyberShield</div>
+  </nav>
+  <div class="result-container">
+    <div class="result-trophy" id="result-trophy">🏆</div>
+    <div class="result-lesson-tag" id="result-lesson-tag">LESSON 01 COMPLETE</div>
+    <h2 class="result-title" id="result-title">Great Job!</h2>
+    <div class="result-score-ring">
+      <svg viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="50" fill="none" stroke="#1a1a2e" stroke-width="10"/>
+        <circle cx="60" cy="60" r="50" fill="none" stroke="#00f5d4" stroke-width="10"
+          stroke-dasharray="314" stroke-dashoffset="314"
+          id="score-ring" stroke-linecap="round" transform="rotate(-90 60 60)"/>
+      </svg>
+      <div class="ring-text"><span id="result-score-num">0</span><small>/5</small></div>
+    </div>
+    <p class="result-message" id="result-message"></p>
+    <div class="result-actions">
+      <button class="btn-secondary" onclick="retryQuiz()">Retry Quiz 🔁</button>
+      <button class="btn-primary" onclick="nextLesson()">Next Lesson →</button>
+    </div>
+  </div>
+</div>
+
+<!-- COMPLETION PAGE -->
+<div id="page-complete" class="page">
+  <nav class="top-nav">
+    <div class="logo">⚔️ CyberShield</div>
+    <button class="btn-back" onclick="showPage('page-map')">Review Lessons</button>
+  </nav>
+  <div class="complete-content">
+    <div class="complete-trophy">🏅</div>
+    <h1 id="complete-heading">You're a<br/><span class="accent">Cyber Detective!</span></h1>
+    <p style="color:var(--text2); margin: 16px 0 32px">All 10 lessons completed. Stay safe online!</p>
+    <div class="final-score-box">
+      <div class="fsc">Total Score<br/><strong id="final-total">0</strong><small>/50</small></div>
+      <div class="fsc">Accuracy<br/><strong id="final-accuracy">0%</strong></div>
+      <div class="fsc">Rank<br/><strong id="final-badge">🥉</strong></div>
+    </div>
+    <button class="btn-primary" onclick="resetAll()">Play Again 🔄</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
